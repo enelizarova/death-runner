@@ -122,7 +122,7 @@ export const SCENE = Object.freeze({
     grassFarSpeedFactor: 0.5,
     townSpeedFactor: 0.035,
     treeSpeedFactor: 0.045,
-    buildingSpeedFactor: 0.065,
+    buildingSpeedFactor: 0.075,
     cloudSpeedFactor: 0.11,
     roadHeight: 70,
     roadColor: '#7F8296',

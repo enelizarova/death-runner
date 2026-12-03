@@ -17,3 +17,13 @@
         @apply gap-8;
     }
 }
+
+@media (orientation: portrait) and (max-width: 47.999rem) and (max-height: 47.5rem) {
+    .character-picker {
+        @apply mt-6 gap-2;
+    }
+
+    .character-picker__wrapper {
+        @apply gap-4;
+    }
+}

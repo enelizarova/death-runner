@@ -12,6 +12,11 @@ const cloudTrack = ref<HTMLElement | null>(null);
 const roadUpper = ref<HTMLElement | null>(null);
 const grass = ref<HTMLElement | null>(null);
 const assetUrl = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
+const buildingLayouts = [
+    [1, 3, 2],
+    [4, 5],
+] as const;
+const buildingFields = [...buildingLayouts, ...buildingLayouts];
 
 defineExpose({ townTrack, treeTrack, buildingTrack, cloudTrack, roadUpper, grass });
 </script>
@@ -33,17 +38,17 @@ defineExpose({ townTrack, treeTrack, buildingTrack, cloudTrack, roadUpper, grass
             >
                 <img
                     class="scene__cloud scene__cloud--left"
-                    :src="assetUrl('cloud.svg')"
+                    :src="assetUrl('scene/cloud.svg')"
                     alt=""
                 />
                 <img
                     class="scene__cloud scene__cloud--center"
-                    :src="assetUrl('cloud.svg')"
+                    :src="assetUrl('scene/cloud.svg')"
                     alt=""
                 />
                 <img
                     class="scene__cloud scene__cloud--right"
-                    :src="assetUrl('cloud.svg')"
+                    :src="assetUrl('scene/cloud.svg')"
                     alt=""
                 />
             </div>
@@ -59,7 +64,7 @@ defineExpose({ townTrack, treeTrack, buildingTrack, cloudTrack, roadUpper, grass
             >
                 <img
                     class="scene__town"
-                    :src="assetUrl('city-pattern.svg')"
+                    :src="assetUrl('scene/city-pattern.svg')"
                     alt=""
                 />
             </div>
@@ -75,12 +80,12 @@ defineExpose({ townTrack, treeTrack, buildingTrack, cloudTrack, roadUpper, grass
             >
                 <img
                     class="scene__tree scene__tree--right"
-                    :src="assetUrl('bush-pattern-2.svg')"
+                    :src="assetUrl('scene/bush-pattern-2.svg')"
                     alt=""
                 />
                 <img
                     class="scene__tree scene__tree--left"
-                    :src="assetUrl('bush-pattern-1.svg')"
+                    :src="assetUrl('scene/bush-pattern-1.svg')"
                     alt=""
                 />
             </div>
@@ -90,20 +95,22 @@ defineExpose({ townTrack, treeTrack, buildingTrack, cloudTrack, roadUpper, grass
             class="scene__building-track"
         >
             <div
-                v-for="field in 4"
-                :key="field"
+                v-for="(buildings, fieldIndex) in buildingFields"
+                :key="fieldIndex"
                 class="scene__building-field"
             >
                 <img
-                    class="scene__building scene__building--left"
-                    :class="{ 'max-lg:hidden': !props.static && field % 2 === 0 }"
-                    :src="assetUrl('building-left.svg')"
+                    v-for="building in buildings"
+                    :key="building"
+                    class="scene__building"
+                    :class="`scene__building--${building}`"
+                    :src="assetUrl(`scene/building-${building}.svg`)"
                     alt=""
                 />
                 <img
-                    class="scene__building scene__building--right"
-                    :class="{ 'max-lg:hidden': !props.static && field % 2 !== 0 }"
-                    :src="assetUrl('building-right.svg')"
+                    class="scene__building-shrub"
+                    :class="`scene__building-shrub--${(fieldIndex % 2) + 1}`"
+                    :src="assetUrl('scene/bush3.svg')"
                     alt=""
                 />
             </div>
@@ -111,12 +118,12 @@ defineExpose({ townTrack, treeTrack, buildingTrack, cloudTrack, roadUpper, grass
         <div class="scene__bushes">
             <img
                 class="scene__bush scene__bush--left"
-                :src="assetUrl('bush1.svg')"
+                :src="assetUrl('scene/bush1.svg')"
                 alt=""
             />
             <img
                 class="scene__bush scene__bush--right"
-                :src="assetUrl('bush2.svg')"
+                :src="assetUrl('scene/bush2.svg')"
                 alt=""
             />
         </div>

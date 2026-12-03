@@ -7,7 +7,7 @@ defineProps<{
     hud: HudState;
 }>();
 
-const coinSource = `${import.meta.env.BASE_URL}assets/coins/coin-clear.svg`;
+const taskSource = `${import.meta.env.BASE_URL}assets/tasks/task1.svg`;
 </script>
 
 <template>
@@ -31,8 +31,8 @@ const coinSource = `${import.meta.env.BASE_URL}assets/coins/coin-clear.svg`;
             </p>
             <div class="header__score">
                 <img
-                    class="header__score-coin"
-                    :src="coinSource"
+                    class="header__score-task"
+                    :src="taskSource"
                     alt="Счёт"
                 />
                 <strong class="header__score-value">{{ hud.score }}</strong>

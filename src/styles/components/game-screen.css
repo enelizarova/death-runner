@@ -1,6 +1,9 @@
 .game-screen {
+    --game-grass-height: 8.125rem;
     @apply relative;
     @apply flex min-h-0 w-full flex-1 flex-col;
+    @apply min-[120.0625rem]:[--game-grass-height:12.5rem];
+    @apply mobile-landscape:[--game-grass-height:2.5rem];
 }
 
 .game-screen__stage {
@@ -24,9 +27,10 @@
 
 .game-screen__controls {
     @apply hidden;
-    @apply md:absolute md:bottom-4 md:left-1/2 md:z-5 md:-translate-x-1/2;
+    @apply md:absolute md:left-1/2 md:z-5 md:-translate-x-1/2 md:translate-y-1/2;
     @apply md:flex md:w-[calc(100%-2rem)] md:max-w-playfield md:justify-center;
     @apply md:gap-2.5;
+    bottom: calc(var(--game-grass-height) / 2);
 }
 
 @media (orientation: landscape) and (max-width: 59.375rem) and (max-height: 31.25rem) {

@@ -121,7 +121,7 @@
     @apply absolute inset-y-0 right-0 left-0;
     @apply content-[''];
     @apply pointer-events-none;
-    background-image: url('/assets/grass-pattern.svg');
+    background-image: url('/assets/scene/grass-pattern.svg');
     background-repeat: repeat;
     background-position: var(--grass-far-x) top;
     background-size: 31.375rem 7.625rem;
@@ -154,25 +154,116 @@
 
 .scene__building {
     @apply absolute bottom-0;
-    @apply h-full w-auto max-w-none;
-    @apply max-lg:left-1/2 max-lg:-translate-x-1/2;
+    @apply w-auto max-w-none;
 }
 
-.scene__building--left {
-    @apply lg:-translate-x-full;
-    @apply lg:[left:max(0rem,calc((100%-var(--spacing-playfield))/2))];
+.scene__building--1 {
+    left: 2%;
+    height: 68%;
 }
 
-.scene--static .scene__building--left {
-    @apply max-lg:left-0 max-lg:-translate-x-1/4;
+.scene__building--2 {
+    right: -3%;
+    height: 100%;
 }
 
-.scene__building--right {
-    @apply lg:[left:min(100%,calc((100%+var(--spacing-playfield))/2))];
+.scene__building--3 {
+    left: 31%;
+    height: 94%;
 }
 
-.scene--static .scene__building--right {
-    @apply max-lg:right-0 max-lg:left-auto max-lg:translate-x-1/4;
+.scene__building--4 {
+    left: 8%;
+    height: 92%;
+}
+
+.scene__building--5 {
+    left: 48%;
+    height: 96%;
+}
+
+.scene__building-shrub {
+    @apply absolute bottom-0 z-1;
+    @apply h-auto w-[7.0625rem];
+}
+
+.scene__building-shrub--1 {
+    left: 26%;
+}
+
+.scene__building-shrub--2 {
+    left: 42%;
+}
+
+@media (max-width: 63.999rem) {
+    .scene__building--1 {
+        left: -8%;
+        height: 61%;
+    }
+
+    .scene__building--2 {
+        right: -24%;
+        height: 88%;
+    }
+
+    .scene__building--3 {
+        left: 33%;
+        height: 82%;
+    }
+
+    .scene__building--4 {
+        left: -5%;
+        height: 82%;
+    }
+
+    .scene__building--5 {
+        left: 51%;
+        height: 88%;
+    }
+
+    .scene__building-shrub {
+        @apply w-20;
+    }
+}
+
+@media (max-width: 47.999rem) {
+    .scene__building--1 {
+        left: -9%;
+        height: 50%;
+    }
+
+    .scene__building--2 {
+        @apply hidden;
+    }
+
+    .scene__building--3 {
+        right: 3%;
+        left: auto;
+        height: 68%;
+    }
+
+    .scene__building--4 {
+        left: -7%;
+        height: 66%;
+    }
+
+    .scene__building--5 {
+        right: -3%;
+        left: auto;
+        height: 70%;
+    }
+
+    .scene__building-shrub {
+        @apply w-16;
+    }
+
+    .scene__building-shrub--1 {
+        left: 36%;
+    }
+
+    .scene__building-shrub--2 {
+        left: 43%;
+    }
 }
 
 .scene__bushes {

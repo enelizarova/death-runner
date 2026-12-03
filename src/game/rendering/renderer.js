@@ -11,7 +11,7 @@ export function createRenderer(context, images, onHudChange, character) {
     function render(game, timestamp) {
         context.clearRect(0, 0, viewport.width, viewport.height);
         game.impactStains.forEach(world.drawImpactStain);
-        game.coins.forEach(world.drawCoin);
+        game.coins.forEach(world.drawTask);
         world.drawPursuer(game, timestamp);
         game.obstacles.forEach(world.drawObstacle);
         game.impactParticles.forEach(world.drawImpactParticle);

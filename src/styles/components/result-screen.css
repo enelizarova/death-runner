@@ -50,6 +50,13 @@
     @apply mobile-landscape:text-[2.5rem];
 }
 
+.result-modal__score-task {
+    @apply h-10 w-auto;
+    filter: drop-shadow(0 0 0.5rem rgb(87 182 255 / 75%));
+    animation: task-glow 2.4s ease-in-out infinite;
+    @apply motion-reduce:animate-none;
+}
+
 .result-modal__link {
     @apply block w-fit;
     @apply mx-auto mt-3 mb-0;

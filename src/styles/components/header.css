@@ -44,8 +44,11 @@
     @apply md:col-auto md:row-auto md:min-w-30 md:justify-self-auto;
 }
 
-.header__score-coin {
-    @apply h-6.25 w-4.75;
+.header__score-task {
+    @apply h-7 w-auto;
+    filter: drop-shadow(0 0 0.35rem rgb(87 182 255 / 70%));
+    animation: task-glow 2.4s ease-in-out infinite;
+    @apply motion-reduce:animate-none;
 }
 
 .header__score-value {
@@ -75,11 +78,24 @@
         @apply gap-2.5;
     }
 
-    .header__score-coin {
-        @apply h-auto w-3.5;
+    .header__score-task {
+        @apply h-5 w-auto;
     }
 
     .header__score-value {
         @apply text-[2rem];
+    }
+}
+
+@keyframes task-glow {
+    0%,
+    100% {
+        opacity: 0.9;
+        filter: drop-shadow(0 0 0.25rem rgb(87 182 255 / 55%));
+    }
+
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 0.55rem rgb(179 87 255 / 85%));
     }
 }

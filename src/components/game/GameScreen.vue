@@ -34,6 +34,14 @@ const { continueRun, jump, restart, result, status } = useGameEngine({
     scene,
     stage,
 });
+
+function handleJumpClick(event: MouseEvent) {
+    if (event.detail === 0) jump();
+}
+
+function handleJumpPointerdown(event: PointerEvent) {
+    if (event.isPrimary && event.button === 0) jump();
+}
 </script>
 
 <template>
@@ -67,7 +75,10 @@ const { continueRun, jump, restart, result, status } = useGameEngine({
             <button
                 class="button button--primary"
                 type="button"
-                @click="jump"
+                @pointerdown="handleJumpPointerdown"
+                @click="handleJumpClick"
+                @keydown.space.prevent.stop="jump"
+                @keydown.enter.prevent.stop="jump"
             >
                 Прыжок <span aria-hidden="true">↑</span>
             </button>

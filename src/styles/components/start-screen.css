@@ -59,15 +59,14 @@
 }
 
 .start-screen__play {
-    @apply absolute bottom-6 left-1/2 z-5 -translate-x-1/2;
+    @apply absolute left-1/2 z-5 -translate-x-1/2 translate-y-1/2;
     @apply w-36;
     @apply text-2xl;
-    @apply md:bottom-16;
     @apply disabled:cursor-wait;
     @apply disabled:opacity-[0.68];
-    @apply mobile-landscape:bottom-2;
     @apply mobile-landscape:w-36;
     @apply mobile-landscape:py-2.5;
+    bottom: calc(var(--selection-grass-height) / 2);
 }
 
 @media (min-width: 48rem) and (max-height: 68rem) {
@@ -82,8 +81,34 @@
     .start-controls-hint {
         @apply mt-10;
     }
+}
+
+@media (orientation: portrait) and (max-width: 47.999rem) and (max-height: 47.5rem) {
+    .start-screen__panel {
+        @apply pt-6;
+    }
+
+    .start-screen__title {
+        @apply text-[3.5rem] leading-[0.56];
+    }
+
+    .start-controls-hint {
+        @apply max-w-72;
+        @apply mt-6;
+        @apply text-xs leading-[1.15];
+    }
+
+    .start-controls-hint strong {
+        @apply mb-2;
+    }
+
+    .start-screen__hero {
+        @apply h-26;
+    }
 
     .start-screen__play {
-        @apply bottom-6;
+        @apply w-32;
+        @apply py-3;
+        @apply text-xl;
     }
 }

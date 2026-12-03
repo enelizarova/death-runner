@@ -32,7 +32,7 @@ const characterSource = isVictory
       props.character.assets[props.character.animations.waiting.restFrame])
     : props.character.assets.end;
 
-const coinSource = `${import.meta.env.BASE_URL}assets/coins/coin-clear.svg`;
+const taskSource = `${import.meta.env.BASE_URL}assets/tasks/task1.svg`;
 
 onMounted(() => primaryButton.value?.focus({ preventScroll: true }));
 
@@ -95,7 +95,14 @@ async function shareResult() {
             >
                 Игра окончена
             </h2>
-            <p class="result-modal__score"><img :src="coinSource" />{{ finalScore }}</p>
+            <p class="result-modal__score">
+                <img
+                    class="result-modal__score-task"
+                    :src="taskSource"
+                    alt=""
+                />
+                {{ finalScore }}
+            </p>
             <p
                 id="result-message"
                 class="result-modal__message"

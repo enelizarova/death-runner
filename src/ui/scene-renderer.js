@@ -1,6 +1,12 @@
 import { SCENE, viewport } from '../game/config.js';
 
-export function createSceneRenderer({ townTrack, treeTrack, buildingTrack, cloudTrack, grass }) {
+export function createSceneRenderer({
+    townTrack,
+    treeTrack,
+    buildingTrack,
+    cloudTrack,
+    grass,
+}) {
     function getTranslation(offset) {
         const progress = (offset % viewport.width) / viewport.width;
         return progress * 50;
@@ -17,11 +23,9 @@ export function createSceneRenderer({ townTrack, treeTrack, buildingTrack, cloud
         const treeX = getTranslation(game.scenery.treeOffset);
         const buildingX = getBuildingTranslation(game.scenery.buildingOffset);
         const cloudX = getTranslation(game.scenery.cloudOffset);
+        const foregroundX = game.scenery.grassOffset * SCENE.grassFarSpeedFactor;
 
-        grass.style.setProperty(
-            '--grass-far-x',
-            `-${game.scenery.grassOffset * SCENE.grassFarSpeedFactor}px`,
-        );
+        grass.style.setProperty('--grass-far-x', `-${foregroundX}px`);
         townTrack.style.transform = `translate3d(-${townX}%, 0, 0)`;
         treeTrack.style.transform = `translate3d(-${treeX}%, 0, 0)`;
         buildingTrack.style.transform = `translate3d(-${buildingX}%, 0, 0)`;

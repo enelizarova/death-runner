@@ -92,6 +92,7 @@ function drawEvilBody(context, timestamp, reduceMotion) {
 
 export function createWorldRenderer(context, images = {}) {
     const evilImage = images.evil;
+    const taskFrames = [images.task1, images.task2, images.task3, images.task4].filter(Boolean);
     const reduceMotion =
         globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const pursuerMotion = {
@@ -253,37 +254,36 @@ export function createWorldRenderer(context, images = {}) {
         context.restore();
     }
 
-    function drawCoin(coin) {
+    function drawTask(task) {
+        if (taskFrames.length === 0) return;
+
         const objectScale = getGameObjectScale();
-        const spinScale = 0.25 + Math.abs(Math.cos(coin.phase)) * 0.75;
-        const outerColor = coin.value === 5 ? '#FFCA3A' : '#F1B82D';
-        const innerColor = coin.value === 5 ? '#FFF0A6' : '#FFDC73';
+        const cycle = (((task.phase / (Math.PI * 2)) % 1) + 1) % 1;
+        const framePosition = cycle * taskFrames.length;
+        const frameIndex = reduceMotion ? 0 : Math.floor(framePosition) % taskFrames.length;
+        const nextFrameIndex = (frameIndex + 1) % taskFrames.length;
+        const frameBlend = reduceMotion ? 0 : framePosition - Math.floor(framePosition);
+        const pulse = reduceMotion ? 0.45 : 0.55 + Math.sin(task.phase * 1.7) * 0.2;
+        const height = task.radius * 2.35;
+        const width = height * (42 / 39);
+        const bobOffset = reduceMotion ? 0 : Math.sin(task.phase * 0.8) * 2 * objectScale;
 
         context.save();
-        context.translate(coin.x, coin.y);
-        context.scale(spinScale, 1);
-        context.beginPath();
-        context.arc(0, 0, coin.radius, 0, Math.PI * 2);
-        context.fillStyle = outerColor;
-        context.fill();
-        context.lineWidth = 2 * objectScale;
-        context.strokeStyle = '#9C6812';
-        context.stroke();
-        context.beginPath();
-        context.arc(0, 0, coin.radius - 4 * objectScale, 0, Math.PI * 2);
-        context.fillStyle = innerColor;
-        context.fill();
-        context.fillStyle = '#704707';
-        const fontSize = ((coin.value === 5 ? 15 : 13) * objectScale) / 16;
-        context.font = `700 ${fontSize}rem 'Anonymous Pro', monospace`;
-        context.textAlign = 'center';
-        context.textBaseline = 'middle';
-        context.fillText(String(coin.value), 0, 0.5);
+        context.translate(task.x, task.y + bobOffset);
+        context.shadowColor = task.value === 5 ? '#FFE875' : '#77D8FF';
+        context.shadowBlur = (8 + pulse * 8) * objectScale;
+        context.globalAlpha = 1;
+        context.drawImage(taskFrames[frameIndex], -width / 2, -height / 2, width, height);
+
+        if (frameBlend > 0) {
+            context.globalAlpha = frameBlend * 0.35;
+            context.drawImage(taskFrames[nextFrameIndex], -width / 2, -height / 2, width, height);
+        }
         context.restore();
     }
 
     return Object.freeze({
-        drawCoin,
+        drawTask,
         drawImpactParticle,
         drawImpactStain,
         drawObstacle,

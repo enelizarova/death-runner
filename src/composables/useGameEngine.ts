@@ -28,6 +28,12 @@ interface UseGameEngineOptions {
 const enemyAssets = Object.freeze({
     evil: './assets/characters/evil.svg',
 });
+const taskAssets = Object.freeze({
+    task1: './assets/tasks/task1.svg',
+    task2: './assets/tasks/task2.svg',
+    task3: './assets/tasks/task3.svg',
+    task4: './assets/tasks/task4.svg',
+});
 const maxCanvasPixels = 4_000_000;
 
 type GamePhase = (typeof GAME_PHASE)[keyof typeof GAME_PHASE];
@@ -114,6 +120,7 @@ export function useGameEngine({
                 ...character.assets,
                 ...enemyAssets,
                 ...obstacleAssets,
+                ...taskAssets,
             });
             if (disposed) return;
 

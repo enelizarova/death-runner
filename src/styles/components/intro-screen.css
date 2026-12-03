@@ -1,7 +1,8 @@
 .intro-screen {
-    @apply min-h-svh w-full overflow-y-auto;
+    @apply h-svh min-h-0 w-full overflow-x-hidden overflow-y-auto overscroll-y-contain;
     @apply p-5;
     @apply bg-linear-to-b from-sky-start to-sky-end;
+    -webkit-overflow-scrolling: touch;
 }
 
 .intro-screen__panel {

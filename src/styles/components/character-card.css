@@ -80,3 +80,18 @@
         font-size: 2rem;
     }
 }
+
+@media (orientation: portrait) and (max-width: 47.999rem) and (max-height: 47.5rem) {
+    .character-card__image-wrapper {
+        @apply size-16;
+    }
+
+    .character-card__image {
+        @apply size-15;
+    }
+
+    .character-card__name {
+        @apply mt-3;
+        @apply text-2xl;
+    }
+}
